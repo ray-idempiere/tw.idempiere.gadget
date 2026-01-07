@@ -1,10 +1,10 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Dashboard
-Bundle-SymbolicName: tw.topgiga.dashboard
+Bundle-SymbolicName: tw.idempiere.gadget
 Bundle-Version: 1.0.0.qualifier
 Fragment-Host: org.adempiere.ui.zk;bundle-version="11.0.0"
-Automatic-Module-Name: tw.topgiga.dashboard
+Automatic-Module-Name: tw.idempiere.gadget
 Bundle-ClassPath: src/,
  .
 Bundle-RequiredExecutionEnvironment: JavaSE-17
