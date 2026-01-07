@@ -196,7 +196,7 @@ public class WWFActivityTG extends ADForm implements EventListener<Event> {
 		toolbar.appendChild(lVersionToolbar);
 
 		// Program Name
-		Label lProgramName = new Label(Msg.getMsg(Env.getCtx(),"Nexus Approval Hub"));
+		Label lProgramName = new Label(Msg.getMsg(Env.getCtx(), "Nexus Approval Hub"));
 		lProgramName.setStyle(
 				"float: right; margin-top: 8px; margin-right: 8px; font-size: 12px; font-weight: bold; color: #555;");
 		toolbar.appendChild(lProgramName);
@@ -206,7 +206,7 @@ public class WWFActivityTG extends ADForm implements EventListener<Event> {
 		toolbar.appendChild(bBatchApprove);
 
 		// Motto
-		Label lMotto = new Label(Msg.getMsg(Env.getCtx(),"Decisions Today Shape Tomorrow"));
+		Label lMotto = new Label(Msg.getMsg(Env.getCtx(), "Decisions Today Shape Tomorrow"));
 		lMotto.setStyle("margin-left: 15px; font-style: italic; color: #777; vertical-align: middle;");
 		toolbar.appendChild(lMotto);
 
@@ -485,8 +485,29 @@ public class WWFActivityTG extends ADForm implements EventListener<Event> {
 
 				// 1. User/Contact
 				String userName = "";
-				if (activity.getAD_User_ID() > 0 && activity.getAD_User() != null)
-					userName = activity.getAD_User().getName();
+				// User 改成 單據 （Table）的 AD_User_ID ，若沒有這個欄位 抓 Createdby
+				PO po = activity.getPO();
+				if (po != null) {
+					int userID = 0;
+					int idx = po.get_ColumnIndex("AD_User_ID");
+					if (idx >= 0) {
+						Object val = po.get_Value(idx);
+						if (val != null && val instanceof Integer)
+							userID = (Integer) val;
+					}
+					if (userID <= 0)
+						userID = po.getCreatedBy();
+
+					if (userID > 0) {
+						MUser user = MUser.get(Env.getCtx(), userID);
+						if (user != null)
+							userName = user.getName();
+					}
+				}
+				if (userName == null || userName.length() == 0) {
+					if (activity.getAD_User_ID() > 0 && activity.getAD_User() != null)
+						userName = activity.getAD_User().getName();
+				}
 				rowData.add(userName);
 
 				// 2. Document Type
