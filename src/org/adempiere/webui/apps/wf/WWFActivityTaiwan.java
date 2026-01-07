@@ -85,7 +85,7 @@ import org.zkoss.zul.Toolbar;
 import org.zkoss.zul.Toolbarbutton;
 import org.zkoss.zul.Vlayout;
 
-public class WWFActivityTG extends ADForm implements EventListener<Event> {
+public class WWFActivityTaiwan extends ADForm implements EventListener<Event> {
 	/**
 	 * 
 	 */
@@ -101,7 +101,7 @@ public class WWFActivityTG extends ADForm implements EventListener<Event> {
 	/** Set Column */
 	private MColumn m_column = null;
 	/** Logger */
-	private static CLogger log = CLogger.getCLogger(WWFActivityTG.class);
+	private static CLogger log = CLogger.getCLogger(WWFActivity.class);
 
 	private static final String VERSION = "v2.0";
 
@@ -133,7 +133,7 @@ public class WWFActivityTG extends ADForm implements EventListener<Event> {
 
 	private final static String HISTORY_DIV_START_TAG = "<div style='height: 100px; border: 1px solid #7F9DB9;'>";
 
-	public WWFActivityTG() {
+	public WWFActivityTaiwan() {
 		super();
 		LayoutUtils.addSclass("workflow-activity-form", this);
 	}
