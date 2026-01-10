@@ -1,11 +1,11 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Dashboard
+Bundle-Name: gadget
 Bundle-SymbolicName: tw.idempiere.gadget
 Bundle-Version: 1.0.0.qualifier
-Fragment-Host: org.adempiere.ui.zk;bundle-version="11.0.0"
+Fragment-Host: org.adempiere.ui.zk
 Automatic-Module-Name: tw.idempiere.gadget
-Bundle-ClassPath: src/,
- .
+Bundle-ClassPath: .,
+ src/
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Jetty-WarFragmentResourcePath: /
