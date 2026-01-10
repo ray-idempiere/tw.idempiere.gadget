@@ -122,7 +122,7 @@
     ]]>
     </script>
     
-    <window apply="tw.topgiga.dashboard.view.ExchangeRateGadget" border="normal" hflex="1" vflex="1" contentStyle="overflow:auto">
+    <window apply="tw.idempiere.gadget.view.ExchangeRateGadget" border="normal" hflex="1" vflex="1" contentStyle="overflow:auto">
         <vlayout hflex="1" vflex="1">
             <hlayout hflex="1" vflex="min" style="padding: 5px;">
                 <button id="refreshBtn" label="Refresh" mold="os" />

@@ -1,4 +1,4 @@
-package tw.topgiga.dashboard.model;
+package tw.idempiere.gadget.model;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -13,6 +13,10 @@ public class ExchangeRateService {
 
     private static final String API_URL = "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day";
 
+    private static List<RatePoint> rateCache = null;
+    private static long cacheTime = 0;
+    private static final long CACHE_DURATION = 3600 * 1000; // 1 hour
+
     public static class RatePoint {
         public String date;
         public double rate;
@@ -24,6 +28,14 @@ public class ExchangeRateService {
     }
 
     public List<RatePoint> getDailyRates() throws Exception {
+        long now = System.currentTimeMillis();
+
+        synchronized (ExchangeRateService.class) {
+            if (rateCache != null && (now - cacheTime < CACHE_DURATION)) {
+                return rateCache;
+            }
+        }
+
         URL url = new URL(API_URL);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("GET");
@@ -95,6 +107,11 @@ public class ExchangeRateService {
                 throw new RuntimeException("Could not find data array in response: "
                         + jsonStr.substring(0, Math.min(100, jsonStr.length())));
             }
+        }
+
+        synchronized (ExchangeRateService.class) {
+            rateCache = rates;
+            cacheTime = System.currentTimeMillis();
         }
 
         return rates;

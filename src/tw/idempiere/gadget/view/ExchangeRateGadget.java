@@ -1,4 +1,4 @@
-package tw.topgiga.dashboard.view;
+package tw.idempiere.gadget.view;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -11,8 +11,8 @@ import org.zkoss.zk.ui.util.Clients;
 import org.zkoss.zul.Button;
 import org.zkoss.zul.Label;
 
-import tw.topgiga.dashboard.model.ExchangeRateService;
-import tw.topgiga.dashboard.model.ExchangeRateService.RatePoint;
+import tw.idempiere.gadget.model.ExchangeRateService;
+import tw.idempiere.gadget.model.ExchangeRateService.RatePoint;
 
 public class ExchangeRateGadget extends SelectorComposer<Component> {
     private static final long serialVersionUID = 1L;
